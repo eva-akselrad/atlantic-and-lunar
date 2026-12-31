@@ -19,7 +19,7 @@ export default {
     if (request.headers.get('Origin') !== url.origin) return new Response('Forbidden', { status: 403 });
     const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'local' });
     if (!success) return Response.json({ error: 'One at a time, please' }, { status: 429 });
-    const number = await env.TURNSTILE.get(env.TURNSTILE.idFromName('main')).next();
+    const number = await env.TURNSTILE.get(env.TURNSTILE.idFromName('front-desk')).next();
     return Response.json({ number }, { headers: { 'Cache-Control': 'no-store' } });
   },
 };
