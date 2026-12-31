@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>scene bench</title><style>@font-face{font-family:"Science Gothic";src:url(/fonts/science-gothic.woff2);font-weight:100 900;font-stretch:50% 200%}html,body{margin:0;height:100%;overflow:hidden;background:#0c2831}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { createWorld } from '/src/scene/world.js';
+await document.fonts.load('600 40px "Science Gothic"');
+const c=document.getElementById('c'); const q=new URLSearchParams(location.search); const T0=performance.now();
+const w=await createWorld(c,{quality:q.get('q')||'high'}); w.resize(innerWidth,innerHeight,+(q.get('dpr')||1)); await w.warm(); console.log('warm ms',performance.now()-T0);
+let t=+(q.get('t')||0), last=performance.now(), n=0, acc=0; const ft=[];
+window.__al={ready:true,seek(v){t=v;ft.length=0},w,stats(){const s=[...ft].sort((a,b)=>a-b);return{median:s[s.length>>1],p95:s[Math.floor(s.length*.95)],calls:w.renderer.info.render.calls,tris:w.renderer.info.render.triangles}}};
+(function loop(){const n=performance.now(),dt=(n-last)/1000;last=n;ft.push(dt*1000);w.frame(t,20+n/1000,Math.min(dt,.05));requestAnimationFrame(loop)})();
+</script>

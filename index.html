@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-sm-manual>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlantic & Lunar: New York to the Moon, every fifteen minutes</title>
+  <meta name="description" content="It is one hundred years from today and the next rocket is leaving. Scroll to fly it from New York harbor to a hotel on the Moon.">
+  <meta name="theme-color" content="#0c2831">
+  <link rel="canonical" href="https://lunar.evaakselrad.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lunar.evaakselrad.com/">
+  <meta property="og:title" content="Atlantic & Lunar">
+  <meta property="og:description" content="It is one hundred years from today and the next rocket is leaving. Scroll to fly it.">
+  <meta property="og:image" content="https://lunar.evaakselrad.com/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/science-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/stage-menu.css">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="curtain" id="curtain" role="status" aria-label="Loading">
+    <p class="curtain-name" aria-hidden="true"><span>Atlantic</span><span>&amp; Lunar</span></p>
+  </div>
+
+  <div class="sm-persp"><div class="sm-stage">
+    <a class="skip" href="#tickets">Skip to the ticket counter</a>
+    <div class="backdrop" aria-hidden="true"><canvas id="sky"></canvas></div>
+
+    <div class="frame">
+      <header class="top">
+        <a class="logo" href="#ground" data-fly="0" aria-label="Atlantic & Lunar, back to the start">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 1.5c3.6 4 5.2 8.600 5.200 13.300 0 1.500-.2 3-.5 4.400 3.600 2.200 6 5.500 6.800 10.300-2.700-2.600-5.300-3.900-8.300-4.300L17.500 30h-3l-1.700-4.800c-3 .4-5.600 1.700-8.300 4.300.8-4.800 3.200-8.100 6.800-10.300-.3-1.400-.5-2.900-.5-4.400C10.800 10.100 12.400 5.500 16 1.500Zm0 9.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400Z" fill="currentColor"/></svg>
+          <span>Atlantic &amp; Lunar</span>
+        </a>
+        <div class="top-right">
+          <button class="radio" type="button" id="radio" aria-pressed="false"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="5" width="2" height="6" rx="1"/><rect x="6" y="2" width="2" height="12" rx="1"/><rect x="11" y="4" width="2" height="8" rx="1"/><rect x="16" y="1" width="2" height="14" rx="1"/><rect x="21" y="5" width="2" height="6" rx="1"/></g></svg><span>Radio</span></button>
+          <button class="sm-toggle" type="button" data-sm-open aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </header>
+      <div class="gauge" id="gauge" aria-hidden="true">
+        <div class="gauge-track"><i class="gauge-fill"></i></div>
+        <svg class="gauge-ship" viewBox="0 0 32 32" width="28" height="28"><path d="M16 1.500c3.600 4 5.200 8.600 5.200 13.300 0 1.500-.2 3-.5 4.400 3.600 2.200 6 5.500 6.800 10.300-2.700-2.600-5.300-3.900-8.300-4.300L17.500 30h-3l-1.700-4.800c-3 .4-5.600 1.700-8.300 4.300.8-4.800 3.200-8.100 6.800-10.300-.3-1.400-.5-2.900-.5-4.400C10.800 10.100 12.400 5.500 16 1.500Z" fill="currentColor"/></svg>
+      </div>
+      <p class="readout" aria-hidden="true"><b id="miles">0</b><span id="place">New York harbor</span></p>
+      <button class="auto" id="auto-stop" type="button" hidden>Autopilot is flying. Take over</button>
+    </div>
+
+    <main>
+      <section class="act hero" id="ground" data-t="0">
+        <div class="copy">
+          <h1 class="wide" id="flight"><span>The <time id="next-time">8:15</time></span><span>to the Moon</span></h1>
+          <p id="today">A rocket leaves New York harbor every fifteen minutes. The next one is fueling now.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="launch">Launch</button>
+            <a class="link" href="#tickets" data-fly="14">Get a ticket</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="act gap" data-t="1" aria-hidden="true"></section>
+
+      <section class="act caption" data-t="1.4">
+        <div class="copy"><h2 class="wide">Eight minutes up</h2><p>The harbor shrinks to a tea tray. Your ears pop once, somewhere around the clouds, and that is the last loud thing for three days.</p></div>
+      </section>
+
+      <section class="act caption night" data-t="2.15">
+        <div class="copy"><h2 class="wide">Weather ends here</h2><p>Everything above this line is clear, every day, forever. Packing gets a lot simpler.</p></div>
+      </section>
+
+      <section class="act caption night" data-t="3">
+        <div class="copy"><h2 class="wide">One lap first</h2><p>The captain always goes once around the Earth before setting off. It is not in the flight plan. Nobody has ever complained.</p></div>
+      </section>
+
+      <section class="aboard night" id="aboard">
+        <div class="lift" role="group" aria-label="Elevator"><button type="button" data-fly="4" aria-label="Deck 5, the lounge">5</button><button type="button" data-fly="5" aria-label="Deck 4, the dining room">4</button><button type="button" data-fly="6" aria-label="Deck 3, the cabins">3</button><button type="button" data-fly="7" aria-label="Deck 2, the hold">2</button><button type="button" data-fly="8" aria-label="Deck 1, the engine room">1</button></div>
+        <article class="act deck" data-t="4"><div class="copy"><h2 class="wide">The lounge</h2><p>Twelve seats, a bar and the best window in the company. Walter pours. He is a robot, he has heard every joke about it, and he will laugh anyway.</p></div></article>
+        <article class="act deck" data-t="5"><div class="copy"><h2 class="wide">The dining room</h2><p>Dinner is at seven, whichever seven you happen to be on. The soup is magnetic. It is also very good.</p></div></article>
+        <article class="act deck" data-t="6"><div class="copy"><h2 class="wide">The cabins</h2><p>A bunk, a curtain and a porthole each. The gentleman in the upper berth can snore in zero gravity, which the crew considers an achievement.</p></div></article>
+        <article class="act deck" data-t="7"><div class="copy"><h2 class="wide">The hold</h2><p>Bring the car. The Moon has eleven miles of paved road, and you will want to drive all of it with the top down. Please do not drive it with the top down.</p></div></article>
+        <article class="act deck" data-t="8"><div class="copy"><h2 class="wide">The engine room</h2><p>One small star, kept in a jar. Gus has looked after it for thirty years. He says it runs better if you talk to it.</p></div></article>
+      </section>
+
+      <section class="act caption night" id="halfway" data-t="9.3">
+        <div class="copy"><h2 class="wide">Change at Halfway</h2><p>Mile 119,428. The wheel turns once every eighty-four seconds, just enough to keep your coffee in its cup. There is a newsstand, a barber and one extremely long corridor.</p></div>
+      </section>
+
+      <section class="act caption box" id="crossing" data-t="10.6">
+        <div class="copy"><h2 class="wide">The bright part</h2><p>About two thirds of the way over, this happens. The instruments call it weather. The pilots call it Carol.</p></div>
+      </section>
+
+      <section class="act gap" data-t="12" aria-hidden="true"></section>
+
+      <section class="act caption night" id="moon" data-t="13">
+        <div class="copy"><h2 class="wide">Tranquility</h2><p>The hotel has a pool under glass, some confused palm trees and 212 rooms facing home. Earth never sets here. Guests keep asking us to turn it down.</p></div>
+      </section>
+
+      <section class="counter night" id="tickets" data-t="14">
+        <div class="counter-in">
+          <h2 class="wide">Ticket counter</h2>
+          <div class="board" id="board" role="table" aria-label="Next departures from New York harbor"></div>
+          <div class="desk">
+            <form id="form" class="form" autocomplete="off">
+              <label class="field" for="name"><span>Passenger</span><input id="name" name="name" maxlength="22" placeholder="Your name" autocomplete="off" spellcheck="false"></label>
+              <fieldset class="pick"><legend>Going to</legend><label><input type="radio" name="to" value="Tranquility" checked><span>Tranquility</span></label><label><input type="radio" name="to" value="Halfway"><span>Halfway</span></label><label><input type="radio" name="to" value="Far Side"><span>Far Side</span></label></fieldset>
+              <fieldset class="pick"><legend>Seat</legend><label><input type="radio" name="seat" value="Window" checked><span>Window</span></label><label><input type="radio" name="seat" value="Other window"><span>Other window</span></label></fieldset>
+              <button class="btn" type="submit">Print my ticket</button>
+              <p class="note" id="note" role="status">Free of charge. Your name stays in this browser.</p>
+            </form>
+            <div class="printer" id="printer">
+              <div class="slot" aria-hidden="true"></div>
+              <div class="tray"><div class="ticket" id="ticket" hidden><canvas id="ticket-canvas" width="1680" height="720" role="img"></canvas><i class="sheen" aria-hidden="true"></i></div></div>
+              <a class="link save" id="save" hidden download="atlantic-and-lunar-ticket.png">Save as an image</a>
+            </div>
+          </div>
+        </div>
+        <footer class="foot"><p>Atlantic &amp; Lunar is a pretend spaceline. Everything here is drawn live in your browser, with no photographs or video.</p><p><a href="https://evaakselrad.com">evaakselrad.com</a></p></footer>
+      </section>
+    </main>
+  </div></div>
+
+  <nav class="sm-menu" aria-label="Flight plan">
+    <button class="sm-close" type="button" data-sm-close aria-label="Close menu"><span></span><span></span></button>
+    <ul class="sm-links">
+      <li><a href="#ground" data-fly="0">The harbor</a></li>
+      <li><a href="#aboard" data-fly="4">On board</a></li>
+      <li><a href="#halfway" data-fly="9.3">Halfway</a></li>
+      <li><a href="#crossing" data-fly="10.6">The bright part</a></li>
+      <li><a href="#moon" data-fly="13">Tranquility</a></li>
+      <li><a href="#tickets" data-fly="14">Ticket counter</a></li>
+    </ul>
+  </nav>
+  <noscript><style>.curtain{display:none}</style></noscript>
+  <script src="/stage-menu.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
