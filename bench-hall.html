@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>hall bench</title><style>@font-face{font-family:"Science Gothic";src:url(/fonts/science-gothic.woff2);font-weight:100 900;font-stretch:50% 200%}html,body{margin:0;height:100%;overflow:hidden;background:#0c2831}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { createHall } from '/src/scene/hall.js';
+await document.fonts.load('600 40px "Science Gothic"'); const q=new URLSearchParams(location.search);
+const w=await createHall(document.getElementById('c'),{quality:q.get('q')||'high'}); w.resize(innerWidth,innerHeight,1); await w.warm(); let t=0,last=performance.now();
+// seek 0..5 shows a jar, 10 shows the till
+window.__al={ready:true,w,seek(v){ if(v>=10) t=1; else { t=0; w.show(v,true); } },stats:()=>0};
+(function loop(){const n=performance.now(),dt=(n-last)/1000;last=n;w.frame(t,20+n/1000,Math.min(dt,.05));requestAnimationFrame(loop)})();
+</script>

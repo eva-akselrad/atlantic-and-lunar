@@ -4,6 +4,13 @@ const TO = ['TRANQUILITY', 'HALFWAY', 'TRANQUILITY', 'FAR SIDE', 'TYCHO', 'TRANQ
 const STATUS = ['FUELING', 'ON TIME', 'ON TIME', 'CREW LUNCH', 'ON TIME', 'POLISHING', 'ON TIME', 'ON TIME', 'WASHING', 'ON TIME'];
 export const nextDeparture = (from = new Date(), k = 0) => { const d = new Date(from); d.setSeconds(0, 0); d.setMinutes((Math.floor(d.getMinutes() / 15) + 1 + k) * 15); return d; };
 export const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+/* One flap that riffles through letters until it lands on the right one */
+export const makeFlip = (onClick, reduced) => (cell, to, delay) => {
+  if (cell.dataset.to === to) return; cell.dataset.to = to; if (reduced) { cell.textContent = to; return; } let n = 4 + Math.floor(Math.random() * 7);
+  const step = () => { if (cell.dataset.to !== to) return; n--; cell.textContent = n <= 0 ? to : SET[1 + Math.floor(Math.random() * (SET.length - 1))]; cell.classList.remove('go'); void cell.offsetWidth; cell.classList.add('go'); if (Math.random() < 0.2) onClick(); if (n > 0) setTimeout(step, 62); };
+  setTimeout(step, delay);
+};
+export const makeCells = (el, n) => Array.from({ length: n }, () => { const f = document.createElement('i'); f.className = 'flap'; f.setAttribute('aria-hidden', 'true'); f.style.fontStyle = 'normal'; f.textContent = ' '; el.append(f); return f; });
 const COLS = [['time', 5, 'Leaves'], ['to', 11, 'For'], ['gate', 2, 'Pad'], ['status', 10, 'Status']];
 
 export function createBoard(el, onClick, reduced) {
@@ -11,16 +18,10 @@ export function createBoard(el, onClick, reduced) {
   el.innerHTML = `<div class="row head" role="row">${COLS.map(([k, n, l]) => `<span class="${k}" role="columnheader" style="--n:${n}">${l}</span>`).join('')}</div>`;
   for (let r = 0; r < 5; r++) {
     const row = document.createElement('div'); row.className = 'row'; row.setAttribute('role', 'row'); const cols = {};
-    for (const [k, n] of COLS) { const c = document.createElement('span'); c.className = `flaps ${k}`; c.setAttribute('role', 'cell'); const cells = []; for (let i = 0; i < n; i++) { const f = document.createElement('i'); f.className = 'flap'; f.setAttribute('aria-hidden', 'true'); f.style.fontStyle = 'normal'; f.textContent = ' '; c.append(f); cells.push(f); } cols[k] = { c, cells }; row.append(c); }
+    for (const [k, n] of COLS) { const c = document.createElement('span'); c.className = `flaps ${k}`; c.setAttribute('role', 'cell'); const cells = makeCells(c, n); cols[k] = { c, cells }; row.append(c); }
     el.append(row); rows.push({ row, cols });
   }
-  const flip = (cell, to, delay) => {
-    if (cell.dataset.to === to) return; cell.dataset.to = to;
-    if (reduced) { cell.textContent = to; return; }
-    let n = 4 + Math.floor(Math.random() * 7);
-    const step = () => { if (cell.dataset.to !== to) return; n--; cell.textContent = n <= 0 ? to : SET[1 + Math.floor(Math.random() * (SET.length - 1))]; cell.classList.remove('go'); void cell.offsetWidth; cell.classList.add('go'); if (Math.random() < 0.2) onClick(); if (n > 0) setTimeout(step, 62); };
-    setTimeout(step, delay);
-  };
+  const flip = makeFlip(onClick, reduced);
   function refresh() {
     if (!shown) return; const now = new Date();
     rows.forEach(({ row, cols }, r) => {

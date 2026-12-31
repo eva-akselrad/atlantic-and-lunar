@@ -1,24 +1,7 @@
 import * as THREE from 'three';
 import { U, SKY, NOISE } from './core.js';
 
-/* One dome for the whole flight: harbour morning, black space, and the bright part. */
-const FRAG = /* glsl */`
-uniform float uTime,uSpace,uCross,uRush,uMoonSky; uniform vec3 uAxis; varying vec3 vD;
-${NOISE}${SKY}
-float craters(vec2 p){ float s=0.; for(int i=0;i<3;i++){ float k=2.2*pow(2.1,float(i)); vec2 g=floor(p*k),f=fract(p*k); for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y); vec2 r=h22(g+o+float(i)*17.); float d=length(o+r-f)/(.18+.32*r.x); s+=(smoothstep(1.,.86,d)*-.5+smoothstep(.75,.98,d)*smoothstep(1.18,1.,d))*(.6/float(i+1)); } } return s; }
-vec3 stars(vec3 d){
-  vec3 c=vec3(0.);
-  for(int i=0;i<3;i++){ float k=60.+float(i)*55.; vec3 p=d*k; vec3 g=floor(p); vec3 r=h33(g+float(i)*31.); vec3 q=g+.25+.5*r; float dd=length(cross(q,d)); 
-    float m=pow(r.x,7.)*1.6+.06; float tw=.8+.2*sin(uTime*(1.+r.y*3.)+r.z*40.); c+=mix(vec3(1.,.78,.55),vec3(.62,.86,1.),r.z)*m*tw*exp(-dd*dd*(90.-float(i)*22.))*step(.93,r.y)*2.0; }
-  return c;
-}
-vec3 night(vec3 d){
-  vec3 c=mix(vec3(.004,.013,.019),vec3(.002,.005,.009),smoothstep(-.3,.6,d.y));
-  float b=exp(-pow(dot(d,normalize(vec3(.42,.72,-.32))),2.)*9.); float n=fbm3(d*3.1+4.); float n2=fbm3(d*7.+n*2.);
-  c+=b*n*n*mix(vec3(.02,.085,.095),vec3(.16,.055,.035),smoothstep(.35,.65,n2))*.9;
-  return c+stars(d)*(1.+b*.8)*smoothstep(.45,1.,uSpace);
-}
-/* The bright part: ink clusters over printed colour, falling past you. */
+export const BRIGHT = /* glsl */`/* The bright part: ink clusters over printed colour, falling past you. */
 vec3 bright(vec3 d){
   vec3 ax=uAxis; vec3 up=abs(ax.y)>.9?vec3(1,0,0):vec3(0,1,0); vec3 sx=normalize(cross(ax,up)), sy=cross(sx,ax);
   float z=dot(d,ax); vec2 q=vec2(dot(d,sx),dot(d,sy)); float r=length(q)/max(1.+z,.05); float a=atan(q.y,q.x);
@@ -39,7 +22,26 @@ vec3 bright(vec3 d){
   float spoke=pow(vn2(vec2(a*14.,T*.6)),4.); c+=vec3(1.,.7,.36)*spoke*exp(-r*5.)*.9*(1.-.85*clamp(ink,0.,1.));
   return c*mix(.80,.42,smoothstep(.7,2.4,r));
 }
-void main(){
+`;
+
+/* One dome for the whole flight: harbour morning, black space, and the bright part. */
+const FRAG = /* glsl */`
+uniform float uTime,uSpace,uCross,uRush,uMoonSky; uniform vec3 uAxis; varying vec3 vD;
+${NOISE}${SKY}
+float craters(vec2 p){ float s=0.; for(int i=0;i<3;i++){ float k=2.2*pow(2.1,float(i)); vec2 g=floor(p*k),f=fract(p*k); for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y); vec2 r=h22(g+o+float(i)*17.); float d=length(o+r-f)/(.18+.32*r.x); s+=(smoothstep(1.,.86,d)*-.5+smoothstep(.75,.98,d)*smoothstep(1.18,1.,d))*(.6/float(i+1)); } } return s; }
+vec3 stars(vec3 d){
+  vec3 c=vec3(0.);
+  for(int i=0;i<3;i++){ float k=60.+float(i)*55.; vec3 p=d*k; vec3 g=floor(p); vec3 r=h33(g+float(i)*31.); vec3 q=g+.25+.5*r; float dd=length(cross(q,d)); 
+    float m=pow(r.x,7.)*1.6+.06; float tw=.8+.2*sin(uTime*(1.+r.y*3.)+r.z*40.); c+=mix(vec3(1.,.78,.55),vec3(.62,.86,1.),r.z)*m*tw*exp(-dd*dd*(90.-float(i)*22.))*step(.93,r.y)*2.0; }
+  return c;
+}
+vec3 night(vec3 d){
+  vec3 c=mix(vec3(.004,.013,.019),vec3(.002,.005,.009),smoothstep(-.3,.6,d.y));
+  float b=exp(-pow(dot(d,normalize(vec3(.42,.72,-.32))),2.)*9.); float n=fbm3(d*3.1+4.); float n2=fbm3(d*7.+n*2.);
+  c+=b*n*n*mix(vec3(.02,.085,.095),vec3(.16,.055,.035),smoothstep(.35,.65,n2))*.9;
+  return c+stars(d)*(1.+b*.8)*smoothstep(.45,1.,uSpace);
+}
+${BRIGHT}void main(){
   vec3 d=normalize(vD); vec3 col=vec3(0.);
   if(uCross<.999){
     if(uSpace<.999){ col=skyDay(d);

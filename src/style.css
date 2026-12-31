@@ -135,7 +135,7 @@ h1.wide > span, .wide .line { display: block; white-space: nowrap; }
 .ticket.printing { animation: print 2.1s steps(26) both; }
 @keyframes print { from { transform: translateY(-104%); } to { transform: none; } }
 .sheen { position: absolute; inset: 0; border-radius: inherit; mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.3s; background: linear-gradient(115deg, transparent 30%, #fff 48%, #9ff0ea 54%, transparent 70%) no-repeat var(--sx, 50%) 0 / 260% 100%; } .ticket:hover .sheen { opacity: 0.85; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; width: min(1320px, 100%); margin: 72vh auto 0; padding: 16px 28px; border-radius: 24px 24px 24px 6px; background: var(--ink); font-size: 17px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; width: min(1320px, 100%); margin: 72vh auto 0; padding: 16px 28px; border-radius: 24px 24px 24px 6px; background: var(--ink); color: var(--ivory); font-size: 17px; }
 
 /* ---------- Curtain: the name widens as the scene loads ---------- */
 .curtain { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--ink); color: var(--ivory); -webkit-mask-image: radial-gradient(circle at 60% 34%, transparent calc(var(--r) - 1px), #000 var(--r)); mask-image: radial-gradient(circle at 60% 34%, transparent calc(var(--r) - 1px), #000 var(--r)); }
@@ -182,3 +182,6 @@ h1.wide > span, .wide .line { display: block; white-space: nowrap; }
 .no-gl .caption .copy, .no-gl .deck .copy { padding: 24px 28px 28px; border-radius: var(--fin); background: var(--ink); color: var(--ivory); } .no-gl .deck .copy { margin-left: 92px; }
 .no-gl .frame.light { color: var(--ink); } .no-gl .gauge { display: none; }
 @media (max-width: 860px), (max-aspect-ratio: 1/1) { .no-gl .deck .copy { margin-left: 0; } .no-gl .frame.light .readout { color: var(--ivory); } }
+.bag { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 22px 22px 22px 6px; text-decoration: none; font-size: 17px; transition: background-color 0.25s; } .bag:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.bag b { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--red); color: var(--ivory); font: 500 16px/24px var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+.frame.boxed .bag { background: var(--ink); } @media (max-width: 480px) { html:not(.shop) .bag { display: none; } } @media (max-width: 860px), (max-aspect-ratio: 1/1) { .aboard-on .bag { background: var(--ink); } }

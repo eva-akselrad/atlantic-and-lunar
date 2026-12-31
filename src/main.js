@@ -2,6 +2,8 @@ import { track, sstep, clamp } from './scene/core.js';
 import { createBoard, nextDeparture, clock } from './ui/board.js';
 import { drawTicket, takeNumber, future, longDate } from './ui/ticket.js';
 import { createRadio } from './ui/radio.js';
+import { splitLines } from './ui/lines.js';
+import { gpu, quality } from './ui/gfx.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, frame = $('.frame'), canvas = $('#sky');
@@ -10,14 +12,7 @@ const locked = () => root.classList.contains('sm-lock');
 const radio = createRadio();
 
 /* ---------- Headlines are cut into fixed lines, so widening letters never re-wrap ---------- */
-function setLines() {
-  for (const h of $$('h2.wide')) {
-    h.dataset.text ??= h.textContent; h.style.transition = 'none'; h.style.fontStretch = '200%'; h.textContent = '';
-    const words = h.dataset.text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w; h.append(s, ' '); return s; });
-    const lines = []; let y = null; for (const s of words) { const top = s.offsetTop; if (y === null || Math.abs(top - y) > 6) { lines.push([]); y = top; } lines.at(-1).push(s.textContent); }
-    h.innerHTML = ''; lines.forEach((l, i) => { const s = document.createElement('span'); s.className = 'line'; s.textContent = l.join(' ') + (i < lines.length - 1 ? ' ' : ''); h.append(s); }); h.style.fontStretch = ''; void h.offsetWidth; h.style.transition = '';
-  }
-}
+const setLines = () => $$('h2.wide').forEach(splitLines);
 
 /* ---------- Scroll position <-> point in the flight ---------- */
 let marks = [], maxY = 1;
@@ -96,8 +91,7 @@ function loop(now) {
   if (raw < 200) { slow += raw; if (++frames === 50) { const ms = slow / 50; if (ms > 24 && world.dpr > 0.7) fit(world.dpr * 0.82); slow = frames = 0; } }
 }
 
-let cap = 0; const gpu = () => { try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const x = g.getExtension('WEBGL_debug_renderer_info'), s = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return s || 'unknown'; } catch { return null; } };
-function fit(d) { const b = $('.backdrop'), w = b.clientWidth, h = b.clientHeight; cap = d ?? cap; world.resize(w, h, Math.min(cap, Math.sqrt(3.4e6 / (w * h)))); }
+let cap = 0; function fit(d) { const b = $('.backdrop'), w = b.clientWidth, h = b.clientHeight; cap = d ?? cap; world.resize(w, h, Math.min(cap, Math.sqrt(3.4e6 / (w * h)))); }
 let lw = innerWidth, lh = innerHeight; addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 140) return; lw = innerWidth; lh = innerHeight; if (locked()) return; setLines(); measure(); if (world) fit(); });
 addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' && !reduced) world?.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
 
@@ -106,7 +100,7 @@ async function boot() {
   await Promise.race([Promise.all([document.fonts.load('600 40px "Science Gothic"', 'AL&'), document.fonts.load('400 20px "Jost"')]), new Promise((r) => setTimeout(r, 2500))]);
   setLines(); measure(); target = t = toT(scrollY); const g = gpu();
   if (g) try {
-    const q = new URLSearchParams(location.search).get('q') || (matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4 || /swiftshader|llvmpipe|basic render|intel.*(hd|uhd) graphics|mali|adreno/i.test(g) ? 'low' : 'high');
+    const q = quality(g);
     const { createWorld } = await import('./scene/world.js'); world = await createWorld(canvas, { quality: q, step: load }); cap = Math.min(devicePixelRatio || 1, q === 'high' ? 1.75 : 1.5); fit(); await world.warm();
   } catch (err) { console.error('The scene could not start, showing the still picture instead.', err); world = null; }
   if (!world) root.classList.add('no-gl'); last = T0 = performance.now(); requestAnimationFrame(loop); requestAnimationFrame(() => requestAnimationFrame(open));

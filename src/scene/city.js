@@ -8,12 +8,12 @@ import { carParts, person } from './ship.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-function saucer(k, y, R, c = C.ivory, trim = C.red) {
+export function saucer(k, y, R, c = C.ivory, trim = C.red) {
   k.add(lathe([[0.02, -0.34], [0.35, -0.3], [0.78, -0.12], [1, 0], [0.98, 0.05], [0.9, 0.08]], 56, 30), { c, r: 0.35 }, 0, y, 0, 0, 0, 0, R);
   k.add(lathe([[0.9, 0.08], [0.86, 0.2]], 56), { c, w: 2, us: Math.max(18, Math.round(R * 2.4)), vs: 1 }, 0, y, 0, 0, 0, 0, R);
   k.add(lathe([[0.93, 0.2], [0.94, 0.225], [0.6, 0.33], [0.25, 0.4], [0.02, 0.42]], 56, 24), { c: trim, r: 0.35 }, 0, y, 0, 0, 0, 0, R);
 }
-function spindle(k, x, z, h, r, c = C.ivory, trim = C.red) {
+export function spindle(k, x, z, h, r, c = C.ivory, trim = C.red) {
   k.push(x, 0, z);
   k.add(lathe([[r * 1.7, 0], [r * 0.95, h * 0.16], [r * 0.52, h * 0.42], [r * 0.5, h * 0.62], [r * 0.85, h * 0.8]], 28, 40), { c, w: 3, us: 14, vs: 1, r: 0.4 });
   for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5; k.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(r * 3.1, 0, 0), V(r * 1.5, h * 0.2, 0), V(r * 0.8, h * 0.46, 0), V(r * 1.6, h * 0.8, 0)]), 28, r * 0.13, 8), { c: C.cream, r: 0.3 }, 0, 0, 0, 0, a, 0); }
@@ -21,7 +21,7 @@ function spindle(k, x, z, h, r, c = C.ivory, trim = C.red) {
   k.add(cyl(r * 0.05, r * 0.22, h * 0.34, 12), { c: C.chrome, m: 1, r: 0.2 }, 0, h * 1.05, 0); for (let i = 0; i < 3; i++) k.add(torus(r * (0.8 - i * 0.2), r * 0.06, 8, 30), { c: C.chrome, m: 1, r: 0.2 }, 0, h * (0.98 + i * 0.06), 0, Math.PI / 2); k.add(ball(r * 0.17, 14, 10), { c: C.red, e: 1.6 }, 0, h * 1.225, 0);
   k.pop();
 }
-function bullet(k, x, z, h, r, c = C.ivory, cap = C.teal) {
+export function bullet(k, x, z, h, r, c = C.ivory, cap = C.teal) {
   k.push(x, 0, z);
   k.add(lathe([[r * 1.25, 0], [r * 1.25, h * 0.1], [r * 1.1, h * 0.12]], 36), { c: C.cream, r: 0.5 });
   k.add(lathe([[r, h * 0.12], [r * 1.03, h * 0.4], [r * 0.93, h * 0.68]], 36, 24), { c, w: 1, vs: h * 0.56 / 4.2, us: 1, r: 0.45 }); k.add(torus(r * 0.95, r * 0.07, 8, 40), { c: C.marigold, r: 0.3 }, 0, h * 0.685, 0, Math.PI / 2);
@@ -38,7 +38,7 @@ function slab(k, x, z, h, w, d, ry, c = C.sky, trim = C.ivory) {
   const f = new THREE.Shape(); f.moveTo(0, 0); f.lineTo(0, h * 1.12); f.quadraticCurveTo(w * 0.24, h * 0.94, w * 0.27, h * 0.5); f.quadraticCurveTo(w * 0.3, h * 0.1, w * 0.52, 0); const g = new THREE.ExtrudeGeometry(f, { depth: d * 0.12, bevelEnabled: false, curveSegments: 16 });
   k.add(g, { c: trim, r: 0.35 }, w * 0.49, 0, -d * 0.06); k.add(g, { c: trim, r: 0.35 }, -w * 0.49, 0, d * 0.06, 0, Math.PI); k.pop();
 }
-function halo(k, x, z, h, r, c = C.ivory, ring = C.coral) {
+export function halo(k, x, z, h, r, c = C.ivory, ring = C.coral) {
   k.push(x, 0, z); k.add(lathe([[r * 1.2, 0], [r * 0.62, h * 0.1], [r * 0.5, h * 0.5], [r * 0.42, h * 0.95], [r * 0.05, h * 1.08]], 28, 30), { c, w: 1, vs: h / 5, r: 0.4 });
   [0.42, 0.62, 0.8].forEach((y, i) => { const R = r * (2.5 - i * 0.45); k.add(torus(R, r * 0.27, 14, 56), { c: i === 1 ? ring : C.ivory, r: 0.35, w: 0 }, 0, h * y, 0, Math.PI / 2, 0, 0, 1, 1, 0.7); k.add(torus(R + r * 0.2, r * 0.13, 8, 56), { c: '#12363c', m: 0.6, r: 0.1 }, 0, h * y, 0, Math.PI / 2); for (let j = 0; j < 4; j++) k.add(cyl(r * 0.06, r * 0.06, R, 8), { c: C.chrome, m: 1, r: 0.2 }, Math.cos(j * 1.571 + i) * R / 2, h * y, -Math.sin(j * 1.571 + i) * R / 2, 0, j * 1.571 + i, Math.PI / 2); });
   k.add(cyl(0.1, 0.35, h * 0.22, 8), { c: C.chrome, m: 1, r: 0.2 }, 0, h * 1.16, 0); k.add(ball(r * 0.14, 12, 8), { c: C.red, e: 1.5 }, 0, h * 1.27, 0); k.pop();

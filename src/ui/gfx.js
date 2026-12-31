@@ -1,0 +1,3 @@
+/* What are we drawing with? null means no WebGL 2 at all. */
+export const gpu = () => { try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const x = g.getExtension('WEBGL_debug_renderer_info'), s = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return s || 'unknown'; } catch { return null; } };
+export const quality = (name) => new URLSearchParams(location.search).get('q') || (matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4 || /swiftshader|llvmpipe|basic render|intel.*(hd|uhd) graphics|mali|adreno/i.test(name) ? 'low' : 'high');

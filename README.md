@@ -14,7 +14,8 @@ A passenger rocket line that does not exist, set exactly one hundred years from 
 - **The ship opens up.** Five furnished decks, an elevator panel, and a robot called Walter.
 - **The ticket is real too.** Passenger numbers come from one shared counter. Names never leave the browser.
 - **The radio** is a small synthesised band: vibraphone, bass, brushes and a theremin.
-- The menu is [Stage Menu](https://github.com/eva-akselrad/stage-menu).
+- **The ticket shop** at [/shop](https://lunar.evaakselrad.com/shop) sells six kinds of pretend ticket. Spin the carousel, fill a bag and pay Walter in moons, a joke or a promise. Nothing is charged and there is no payment form.
+- The menu is Stage Menu, a small 3D tilt menu, included here as `public/stage-menu.js` and `src/stage-menu.css`.
 
 Everything is geometry, shaders and Web Audio. There are no photographs, models, video or audio files.
 
@@ -27,7 +28,7 @@ npm run preview    # the built site with the Worker, so numbers work
 npm run deploy     # build and deploy to lunar.evaakselrad.com
 ```
 
-`bench.html?t=9.3` in dev shows the scene alone at any point in the flight. Add `&q=low` to see what phones get.
+In dev, `bench.html?t=9.3` shows the flight alone at any point and `bench-hall.html` shows the ticket hall. Add `q=low` to see what phones get. The shop is at `/shop.html` in dev.
 
 ## Where things are
 
@@ -37,10 +38,12 @@ npm run deploy     # build and deploy to lunar.evaakselrad.com
 | `src/scene/core.js` | Palette, sky, haze, and `Kit`, which merges many small parts into one draw call |
 | `src/scene/ship.js` | Hull paint, cutaway, the five decks, passengers, cars |
 | `src/scene/city.js`, `space.js`, `sky.js`, `puffs.js` | Harbor, Earth and station and Moon, the skies, smoke and clouds |
+| `src/scene/hall.js` | The ticket hall: carousel, the six jars, Walter, the till |
+| `src/shop.js`, `src/shop.css` | The shop page: what is for sale, the bag, paying a robot |
 | `src/ui/` | Departures board, ticket printer, radio |
 | `src/worker.js` | `POST /api/passenger`, a rate-limited counter in a Durable Object |
 
-To change the flight, edit the tracks at the top of `world.js`. To move a caption, change its `data-t` in `index.html`.
+To change the flight, edit the tracks at the top of `world.js`. To move a caption, change its `data-t` in `index.html`. To sell something new, add it to `GOODS` in `shop.js`, a jar to `WORLDS` in `hall.js` and a picture to `ART` in `ticket.js`.
 
 ## Being considerate
 

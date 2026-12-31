@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-sm-manual>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The ticket shop | Atlantic & Lunar</title>
+  <meta name="description" content="Six pretend tickets to the Moon and nearby, sold by a robot called Walter. Pay in moons, jokes or promises.">
+  <meta name="theme-color" content="#0c2831">
+  <link rel="canonical" href="https://lunar.evaakselrad.com/shop">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lunar.evaakselrad.com/shop">
+  <meta property="og:title" content="The ticket shop | Atlantic & Lunar">
+  <meta property="og:description" content="Six pretend tickets to the Moon and nearby, sold by a robot called Walter.">
+  <meta property="og:image" content="https://lunar.evaakselrad.com/og-shop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/science-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/stage-menu.css">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/shop.css">
+  <script>document.documentElement.classList.add('js', 'shop')</script>
+</head>
+<body>
+  <div class="curtain" id="curtain" role="status" aria-label="Loading"><p class="curtain-name" aria-hidden="true"><span>The ticket</span><span>shop</span></p></div>
+
+  <div class="sm-persp"><div class="sm-stage">
+    <a class="skip" href="#till">Skip to your bag</a>
+    <div class="backdrop" aria-hidden="true"><canvas id="sky"></canvas></div>
+
+    <div class="frame">
+      <header class="top">
+        <a class="logo" href="/" aria-label="Atlantic & Lunar, back to the harbor"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 1.5c3.6 4 5.2 8.600 5.200 13.300 0 1.500-.2 3-.5 4.400 3.600 2.200 6 5.500 6.800 10.300-2.700-2.600-5.300-3.900-8.300-4.300L17.500 30h-3l-1.700-4.800c-3 .4-5.600 1.700-8.300 4.300.8-4.800 3.200-8.100 6.800-10.300-.3-1.400-.5-2.900-.5-4.400C10.800 10.100 12.400 5.500 16 1.500Zm0 9.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400Z" fill="currentColor"/></svg><span>Atlantic &amp; Lunar</span></a>
+        <div class="top-right">
+          <a class="bag" href="#till" id="bag-link">Bag <b id="bag-count">0</b></a>
+          <button class="radio" type="button" id="radio" aria-pressed="false"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="5" width="2" height="6" rx="1"/><rect x="6" y="2" width="2" height="12" rx="1"/><rect x="11" y="4" width="2" height="8" rx="1"/><rect x="16" y="1" width="2" height="14" rx="1"/><rect x="21" y="5" width="2" height="6" rx="1"/></g></svg><span>Radio</span></button>
+          <button class="sm-toggle" type="button" data-sm-open aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </header>
+      <p class="say" id="say" role="status" aria-live="polite"></p>
+    </div>
+
+    <main>
+      <section class="hall" id="hall" aria-label="Tickets">
+        <div class="hall-view">
+          <div class="hall-hit" id="hit"></div>
+          <div class="pitch on" id="pitch" aria-live="polite">
+            <h1 class="wide" id="p-name">Once around the harbor</h1>
+            <p id="p-text">Up, one lap, down. For people who would like to say they have been, and also have a dentist appointment at four.</p>
+            <p class="price"><svg class="moons" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f2a62c"/><path d="M15.500 3.800a9 9 0 1 0 4.700 12.300A7.600 7.600 0 0 1 15.500 3.800Z" fill="#fff4dc"/></svg><b id="p-price">40</b> <span class="unit">moons</span></p>
+            <div class="actions"><button class="btn" type="button" id="add">Put it in the bag</button></div>
+          </div>
+          <div class="turn" role="group" aria-label="Browse tickets">
+            <button type="button" id="prev" aria-label="Previous ticket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+            <span id="p-count">1 of 6</span>
+            <button type="button" id="next" aria-label="Next ticket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="till" id="till">
+        <div class="desk slip" id="bag-desk">
+          <h2 class="wide">Your bag</h2>
+          <ul class="lines" id="lines"></ul>
+          <div class="empty" id="empty"><p>Nothing in here yet. Walter is trying not to look disappointed.</p><a class="link" href="#hall" data-top>Look at the tickets</a></div>
+          <form class="form" id="pay" autocomplete="off">
+            <div class="total"><span>Total</span><span class="flaps" id="total" role="img" aria-label="0 moons"></span></div>
+            <label class="field" for="name"><span>Name on the tickets</span><input id="name" name="name" maxlength="22" placeholder="Your name" autocomplete="off" spellcheck="false"></label>
+            <fieldset class="pick"><legend>Paying with</legend><label><input type="radio" name="how" value="moons" checked><span id="how-moons">The 500 moons in your pocket</span></label><label><input type="radio" name="how" value="joke"><span>A good joke</span></label><label><input type="radio" name="how" value="tab"><span>Walter's tab</span></label></fieldset>
+            <button class="btn" type="submit" id="pay-btn">Pay Walter</button>
+            <p class="note">All of this is pretend, including the money. Nobody will ask for a card.</p>
+          </form>
+        </div>
+        <div class="desk slip" id="done" hidden>
+          <h2 class="wide" id="done-title" tabindex="-1">Thank you</h2>
+          <p id="done-text"></p>
+          <div class="printer"><div class="slot" aria-hidden="true"></div><div class="tray"><div class="ticket roll" id="roll"><canvas id="roll-canvas" role="img"></canvas></div></div></div>
+          <div class="actions"><a class="btn" id="save" download="atlantic-and-lunar-tickets.png">Save tickets</a><button class="link plain" type="button" id="again">Buy some more</button></div>
+        </div>
+        <footer class="foot"><p>A pretend shop for a pretend spaceline. Nothing is sold, charged or posted.</p><p><a href="https://evaakselrad.com">evaakselrad.com</a></p></footer>
+      </section>
+    </main>
+  </div></div>
+
+  <nav class="sm-menu" aria-label="Menu">
+    <button class="sm-close" type="button" data-sm-close aria-label="Close menu"><span></span><span></span></button>
+    <ul class="sm-links"><li><a href="/">Fly to the Moon</a></li><li><a href="/shop">The ticket shop</a></li><li><a href="/#moon">Tranquility</a></li><li><a href="/#tickets">Ticket counter</a></li></ul>
+  </nav>
+  <noscript><style>.curtain{display:none}</style></noscript>
+  <script src="/stage-menu.js"></script>
+  <script type="module" src="/src/shop.js"></script>
+</body>
+</html>

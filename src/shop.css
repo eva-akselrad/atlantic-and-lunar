@@ -1,0 +1,49 @@
+/* The ticket shop. Shares everything else with the main page. */
+.shop.no-gl .backdrop, html.shop:not(.js) .backdrop { background-image: url('/poster-shop.jpg'); background-position: 72% 50%; }
+.moons { width: 1.25em; height: 1.25em; flex: none; }
+.hall { position: relative; height: 190vh; }
+.hall-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hall-hit { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; } .hall-hit:active { cursor: grabbing; }
+.pitch { position: absolute; left: var(--edge); top: 17vh; width: min(44vw, 860px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: start; pointer-events: none; } .pitch > * { pointer-events: auto; }
+.pitch .wide { font-size: clamp(28px, 3.4vw, 70px); min-height: 2.12em; }
+.pitch > p { max-width: 23em; } #p-text { min-height: 4.6em; }
+.price { display: flex; align-items: center; gap: 12px; font-size: 1.1em; } .price b { font: 500 1.35em/1 var(--wide); font-stretch: 130%; }
+.js .pitch .wide { font-stretch: 50%; opacity: 0; transition: font-stretch 0.16s ease-in, opacity 0.16s; } .js .pitch.on .wide { font-stretch: 200%; opacity: 1; transition: font-stretch 1s var(--out), opacity 0.25s; }
+.js .pitch > p { opacity: 0; transform: translateY(12px); transition: opacity 0.16s, transform 0.16s; } .js .pitch.on > p { opacity: 1; transform: none; transition: opacity 0.5s 0.1s, transform 0.7s 0.1s var(--out); }
+.turn { position: absolute; left: 62%; bottom: 28px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 34px 34px 34px 8px; background: var(--ink); color: var(--ivory); }
+.turn span { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; } .turn button { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ivory); color: var(--ink); cursor: pointer; transition: background-color 0.2s, transform 0.12s; } .turn button:hover { background: var(--gold); } .turn button:active { transform: scale(0.94); }
+
+/* The window is busy, so the buttons bring their own background */
+.shop .top-right > *, .shop .top-right .radio:hover, .shop .top-right .bag:hover { background: var(--ivory); border-color: transparent; }
+
+/* Walter speaks */
+.say { position: absolute; left: 0; top: 0; max-width: 260px; padding: 12px 18px 14px; border-radius: 20px 20px 5px 20px; background: var(--ivory); color: var(--ink); font-size: 18px; line-height: 1.35; opacity: 0; transform-origin: 100% 100%; scale: 0.9; transition: opacity 0.25s, scale 0.4s var(--out); pointer-events: none !important; will-change: transform; } .say.on { opacity: 1; scale: 1; } .say.on.hush { opacity: 0; } .say.left { border-radius: 20px 20px 20px 5px; transform-origin: 0 100%; }
+
+/* The till */
+.till { position: relative; min-height: 130vh; padding: 14vh var(--edge) 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.slip { width: min(47vw, 700px); grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px 40px 40px; } .slip[hidden] { display: none; }
+.slip h2.wide { font-size: clamp(28px, 2.7vw, 52px); outline: none; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .lines:empty { display: none; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 16px; min-height: 60px; border-bottom: 2px solid #dfcda6; } .lines li:last-child { border-bottom: 0; }
+.lines strong { font-weight: 500; line-height: 1.25; } .lines .cost { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-variant-numeric: tabular-nums; }
+.qty { display: flex; align-items: center; gap: 4px; } .qty b { min-width: 1.6em; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; } .qty button { width: 40px; height: 40px; padding: 0; border: 2px solid var(--deep); border-radius: 50%; background: none; font: 500 20px/1 var(--text); cursor: pointer; transition: background-color 0.2s; } .qty button:hover { background: #e6d6b4; } .qty button[disabled] { opacity: 0.35; cursor: default; }
+.empty { display: grid; gap: 16px; justify-items: start; } .has-bag .empty, .shop:not(.has-bag) #pay { display: none; }
+.total { --cell: 26px; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 20px 20px 20px 5px; background: #071a21; color: var(--ivory); } .total .flaps { font: 500 25px/1 var(--wide); font-stretch: 80%; color: var(--gold); }
+#done-text { margin-top: -8px; } .plain { padding: 0; border: 0; background: none; cursor: pointer; } a.btn { display: inline-flex; align-items: center; text-decoration: none; } .slip .actions { flex-wrap: wrap; gap: 16px 24px; } .slip .btn, .slip .link { white-space: nowrap; }
+.roll { animation-duration: var(--print, 2.1s) !important; } #done .printer { min-height: 0; } #done .actions { margin: 0; }
+.till .foot { margin-top: 40vh; }
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .hall { height: 150svh; }
+  .pitch { top: auto; bottom: 88px; right: var(--edge); width: auto; gap: 8px; padding: 18px 22px 22px; border-radius: 26px 26px 26px 6px; background: var(--ink); color: var(--ivory); }
+  .pitch { grid-template-columns: auto minmax(0, 1fr); align-items: center; } .pitch .wide, #p-text { grid-column: 1 / -1; }
+  .pitch .wide { font-size: min(6.2vw, 46px); min-height: 0; } .pitch > p { font-size: 17px; line-height: 1.42; } #p-text { min-height: 5.7em; } .pitch .actions { margin: 4px 0 0; grid-row: 3; grid-column: 1; } .pitch .btn { height: 54px; padding: 0 20px; font-size: 16px; }
+  .price { grid-row: 3; grid-column: 2; justify-self: end; gap: 6px; } .price b { font-size: 1.2em; font-stretch: 100%; } .price .unit { display: none; }
+  .turn { left: 50%; bottom: 14px; } .turn button { width: 44px; height: 44px; }
+  .say { max-width: 230px; font-size: 17px; }
+  .till { padding-top: 52svh; align-items: stretch; } .slip { width: 100%; padding: 24px 20px 28px; } .lines li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding: 10px 0; } .lines .cost { grid-column: 2; } .lines li .qty { grid-row: 1 / span 2; grid-column: 1; align-self: end; margin-top: 30px; } .lines li strong { grid-row: 1; grid-column: 1 / -1; align-self: start; }
+  .total { --cell: 22px; } .total .flaps { font-size: 21px; }
+}
+@media (max-width: 480px) { .shop .logo span { display: none; } }
+@media (max-height: 620px) and (min-aspect-ratio: 1/1) { .pitch { top: 84px; gap: 10px; } #p-text { min-height: 0; } }
+.shop.no-gl .say { display: none; }
